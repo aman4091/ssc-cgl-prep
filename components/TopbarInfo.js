@@ -28,8 +28,8 @@ export default function TopbarInfo() {
     <div className="topinfo">
       <span className="topinfo__date">{info.today}</span>
       {Number.isFinite(info.left) && info.left >= 0 && (
-        <span className="topinfo__count" title={`CGL exam — ${info.examLabel}`}>
-          <b>{info.left}</b> din baaki<span className="topinfo__exam"> · CGL {info.examLabel}</span>
+        <span className="topinfo__count" title={`CGL Tier 2 (Mains) — ${info.examLabel}`}>
+          <b>{info.left}</b> din baaki<span className="topinfo__exam"> · Mains {info.examLabel}</span>
         </span>
       )}
     </div>

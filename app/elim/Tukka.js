@@ -26,7 +26,10 @@ const SUBJ = {
   en: { name: "📚 English", rules: EN_RULES, file: "tukka-en", run: (o) => tukkaEN(o), run2: (o) => tukkaEN(o), q2: "sawaal", blurb: "Steno 2026 + 2025 ke 2,315 English PYQ: chain 37%. Jahan options poore vaakya hain, sabse milta-julta option 69% sahi — galat wale sahi ko thoda badal kar banaye jaate hain. \"No error / No improvement\" sirf 3–6%." },
 };
 const ruleOf = (rules, k) => rules.find((r) => r.k === k);
-const marksOf = (ok, wrong) => Math.round((ok * 2 - wrong * 0.5) * 10) / 10;
+// Tier 2 (Mains): +3 sahi, −1 galat. Set = us section ke sawaal (Maths 30,
+// English 45, GA 25) — paper jaisa.
+const marksOf = (ok, wrong) => ok * 3 - wrong;
+const SET_N = { maths: 30, en: 45, gs: 25 };
 const avgOf = (opts) => { const n = opts.map(optNum).filter((x) => x != null); return Math.round((n.reduce((s, x) => s + x, 0) / (n.length || 1)) * 100) / 100; };
 
 export default function Tukka() {
@@ -73,11 +76,12 @@ export default function Tukka() {
     const t = (s.tk = s.tk || {});
     const c = (t[subj] = t[subj] || { n1: 0, ok1: 0, n2: 0, ok2: 0, rok: 0, n: 0 });
     c.n++; if (r2.pick === q.a) c.rok++;
-    // 📋 25 ka set (owner): +2 sahi, −0.5 galat, 50 mein se marks.
+    // 📋 Set (owner): pehle 25 ka +2/−0.5 tha (Tier 1); ab Tier 2 — section jitne sawaal, +3/−1.
+    const SN = SET_N[subj] || 25;
     const S25 = (c.set = c.set || { n: 0, ok: 0 });
     S25.n++; if (i === q.a) S25.ok++;
-    if (S25.n >= 25) {
-      c.sets = [...(c.sets || []), { ok: S25.ok, wrong: 25 - S25.ok, marks: marksOf(S25.ok, 25 - S25.ok) }].slice(-20);
+    if (S25.n >= SN) {
+      c.sets = [...(c.sets || []), { ok: S25.ok, wrong: SN - S25.ok, marks: marksOf(S25.ok, SN - S25.ok), of: SN * 3 }].slice(-20);
       c.set = { n: 0, ok: 0 };
       c.lastSet = c.sets[c.sets.length - 1];
     } else c.lastSet = null;
@@ -98,7 +102,7 @@ export default function Tukka() {
         <ol className="elm-rules">
           {S.rules.map((r) => <li key={r.k}><b>{r.t}</b> <span>({r.p})</span></li>)}
         </ol>
-        <p className="elm-keys">{S.blurb} CGL mein galat par −0.5, sahi par +2 → khaali chhodne se tukka hamesha behtar.</p>
+        <p className="elm-keys">{S.blurb} <b>Tier 2 mein +3 / −1 hai: ANDHA tukka ka faayda zero</b> (¼ × 3 − ¾ × 1 = 0). Ek bhi option pakka kaat sako tabhi lagao — 1 kaata toh +0.33, 2 kaate toh +1 per sawaal; niyam ke saath {subj === "maths" ? "~30% → +0.2" : subj === "gs" ? "~39% → +0.56" : "~37% → +0.48"}.</p>
       </article>
 
       {subj === "maths" && chaps.length ? (
@@ -110,7 +114,7 @@ export default function Tukka() {
         </label>
       ) : null}
       {c.sets?.length ? (
-        <p className="elm-sets">📋 Pichhle set (50 mein se): {c.sets.slice(-10).map((x, i) => <b key={i}>{x.marks}</b>)}</p>
+        <p className="elm-sets">📋 Pichhle set: {c.sets.slice(-10).map((x, i) => <b key={i}>{x.marks}/{x.of || 50}</b>)}</p>
       ) : null}
       <div className="elm-stats">
         <span>Bina madad <b>{pct(c.ok1, c.n1)}%</b> <small>({c.n1 || 0})</small></span>
@@ -123,8 +127,8 @@ export default function Tukka() {
         <article className="elm-card">
           <div className="elm-top">
             <span className="elm-src">{pick != null ? q.src : stage === 1 ? "Hal mat karo — options dekh kar tukka" : "Niyam ke kaat + disha — ab chuno"}</span>
-            <span className="elm-marks" title="Is set ke marks (+2 sahi, −0.5 galat)">
-              <b>{marksOf(c.set?.ok || 0, (c.set?.n || 0) - (c.set?.ok || 0))}</b><small>/50 · {c.set?.n || 0}/25</small>
+            <span className="elm-marks" title="Is set ke marks (Tier 2: +3 sahi, −1 galat)">
+              <b>{marksOf(c.set?.ok || 0, (c.set?.n || 0) - (c.set?.ok || 0))}</b><small>/{(SET_N[subj] || 25) * 3} · {c.set?.n || 0}/{SET_N[subj] || 25}</small>
             </span>
           </div>
           <p className="elm-q">{q.q}</p>
@@ -182,8 +186,8 @@ export default function Tukka() {
               </ol>
               {c.lastSet ? (
                 <div className="elm-setdone">
-                  <b>📋 Set poora — {c.lastSet.marks} / 50</b>
-                  <span>✓ {c.lastSet.ok} sahi (+{c.lastSet.ok * 2}) · ✗ {c.lastSet.wrong} galat (−{c.lastSet.wrong * 0.5})</span>
+                  <b>📋 Set poora — {c.lastSet.marks} / {c.lastSet.of || 50}</b>
+                  <span>✓ {c.lastSet.ok} sahi (+{c.lastSet.ok * 3}) · ✗ {c.lastSet.wrong} galat (−{c.lastSet.wrong})</span>
                 </div>
               ) : null}
               <button type="button" className="btn elm-next" onClick={next}>Agla ›</button>

@@ -4,8 +4,7 @@
 // neeche poora calendar. Tier 1 wala mission (lib/mission) waise hi hai.
 
 import { useEffect, useState } from "react";
-import { PHASES, phaseOf, tasksOf, isMockDay, totalDays, todayNum, daysLeft, dateOfDay, fmt, getExam, setExam, getStart, setStart, getDone, toggleDone } from "@/lib/tier2";
-import { setExamDate, getExamDate } from "@/lib/daily";
+import { phases, phaseOf, tasksOf, isMockDay, totalDays, todayNum, daysLeft, dateOfDay, fmt, getExam, setExam, getStart, setStart, getDone, toggleDone } from "@/lib/tier2";
 import "./tier2.css";
 
 export default function Tier2Page() {
@@ -42,9 +41,9 @@ export default function Tier2Page() {
       </header>
 
       <div className="t2-phases">
-        {PHASES.map((p) => (
+        {phases().map((p) => (
           <div key={p.k} className={`t2-phase${ph.k === p.k ? " is-on" : ""}`} style={{ "--c": p.color }}>
-            <b>Phase {p.k} · {p.name}</b><small>D{p.from}–{p.to === 999 ? N : p.to}</small><p>{p.note}</p>
+            <b>Phase {p.k} · {p.name}</b><small>D{p.from}–{p.to} · {fmt(dateOfDay(p.from)).replace(/^\w+,?\s*/, "")} – {fmt(dateOfDay(p.to)).replace(/^\w+,?\s*/, "")}</small><p>{p.note}</p>
           </div>
         ))}
       </div>
@@ -66,7 +65,7 @@ export default function Tier2Page() {
             </li>
           ))}
         </ul>
-        <p className="hint">Mock wale din: PC par Test Recorder (Ctrl+Space / 1 / 2 / 3) + tablet par Rough pad — agle din repair usi ki report se.</p>
+        <p className="hint">Mock wale din: PC par Test Recorder (Start → dabba, baaki apne aap) + tablet par Rough pad — agle din repair usi ki report se.</p>
       </article>
 
       <details className="t2-all" open={all} onToggle={(e) => setAll(e.target.open)}>
@@ -85,11 +84,8 @@ export default function Tier2Page() {
 
       <details className="t2-set">
         <summary>⚙️ Tareekh</summary>
-        <label>Tier 2 exam (abhi confirm nahi — SSC calendar aane par badlo) <input type="date" value={exam} onChange={(e) => put("exam", e.target.value)} /></label>
+        <label>Deadline / Tier 2 exam (owner: 31 Dec maan ke; SSC tareekh aaye toh badlo — upar ki patti bhi isi se) <input type="date" value={exam} onChange={(e) => put("exam", e.target.value)} /></label>
         <label>Plan shuru <input type="date" value={start} onChange={(e) => put("start", e.target.value)} /></label>
-        <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setExamDate(exam); try { window.dispatchEvent(new CustomEvent("cgl:exam-changed")); } catch { /* ignore */ } location.reload(); }} disabled={typeof window !== "undefined" && getExamDate() === exam}>
-          📅 Upar ki patti (din baaki) par bhi Tier 2 ki tareekh lagao
-        </button>
       </details>
     </section>
   );
