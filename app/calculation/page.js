@@ -23,6 +23,7 @@ import "./calc.css";
 import { GROUPS, groupOf, buildDeck, shuffled, optionsFor } from "@/lib/calcdecks";
 import CalcLayouts, { CL_LAYOUTS } from "@/components/CalcLayouts";
 import { numOpts } from "@/lib/calcskills";
+import { setSyncPaused } from "@/lib/sync";
 import "./layouts15.css";
 import "./layouts.css";
 
@@ -162,6 +163,17 @@ export default function CalculationPage() {
   const [open, setOpen] = useState(null);        // { g, v, mode: "show" | "test" }
   const [best, setBest] = useState({});
   useEffect(() => { setBest(readBest()); }, []);
+  // Practice ke dauraan sync ruka rahe (owner: "option tick karta hu, beech
+  // beech mein atak jaata hai"). Har jawaab cgl.calc.* likhta hai → har 45 s
+  // sync poore store (kai MB) ka hash + upload main thread par karta tha.
+  // Page chhodte / app chhupte hi SyncManager ka syncOnLeave ek baar bhej deta hai.
+  useEffect(() => {
+    setSyncPaused(true);
+    return () => {
+      setSyncPaused(false);
+      try { window.dispatchEvent(new CustomEvent("cgl:sync-kick")); } catch { /* SSR */ }
+    };
+  }, []);
   // 🪜 FINAL (owner): "3 · Seedhi" — dropdown hata diya. Baaki tareeke
   // (0 purana, 5 Race, 6 Survival …) code mein pade hain.
   const [lay, setLay] = useState("3");
