@@ -403,8 +403,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Apna link — jaise Gemini ka doosra account (…/u/1/app). Khaali
-              chhodo to upar wali site ka aam link chalta hai. Desktop overlay
-              bhi yahi link uthata hai, isliye dono jagah ek hi khulta hai. */}
+              chhodo to upar wali site ka aam link chalta hai. */}
           <label className="mt-16" style={{ display: "block" }}>
             <span className="muted" style={{ fontSize: "0.85rem" }}>
               {aiSiteLabel(settings.askAiSite)} ka apna link (khaali = aam link)
@@ -423,8 +422,7 @@ export default function SettingsPage() {
           </label>
           <p className="muted mt-8" style={{ fontSize: "0.82rem" }}>
             Doosre account par kholna ho to uska pura link daalo — jaise{" "}
-            <code>https://gemini.google.com/u/1/app</code>. Overlay par bhi
-            wahi khulega.
+            <code>https://gemini.google.com/u/1/app</code>.
           </p>
         </div>
       </section>

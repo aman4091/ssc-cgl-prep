@@ -1,10 +1,8 @@
 "use client";
 
-// New Words — user ke apne pakde hue words (overlay ka 📋 button + WordPopup
-// ka "Add this word"). HomeVocab jaisa hi card: ek word full-width, uski
-// pasted Gemini meaning (cgl.vocab.mine), Prev/Next. Naya word sabse pehle.
-// Overlay se meaning VocabFeeder ke through aati hai — 5s refresh usse page
-// khula hone par bhi utha leta hai.
+// New Words — user ke apne pakde hue words (WordPopup ka "Add this word").
+// HomeVocab jaisa hi card: ek word full-width, uski pasted Gemini meaning
+// (cgl.vocab.mine), Prev/Next. Naya word sabse pehle.
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -191,8 +189,8 @@ function NewWordsInner() {
       <section className="section">
         <div className="home-head"><h1>🆕 New Words</h1></div>
         <p className="muted">
-          Abhi koi word nahi. Overlay ka 📋 Word button dabao (word copy karke),
-          ya kisi word popup mein &quot;Add this word&quot; karo — wo yahan aa jayega.
+          Abhi koi word nahi. Kisi word popup mein &quot;Add this word&quot; karo —
+          wo yahan aa jayega.
         </p>
       </section>
     );

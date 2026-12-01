@@ -60,7 +60,7 @@ import "./answers-layouts.css";
 // wapas list maangi. Drill ki jagah PYQ bank aur PC overlay ka /q page hai;
 // yahan ye shelf padhne ki cheez hai, na ki practice ki qataar.
 
-const POLL_MS = 5000; // overlay ka naya question khuli hui page par bhi dikhe
+const POLL_MS = 5000; // sync se aaya naya question khuli hui page par bhi dikhe
 
 // Ek baar mein kitne card banayein.
 //
@@ -481,9 +481,8 @@ export default function AnswersBoard({ defaultSrc = "all", defaultSubject = "mat
 
   useEffect(() => {
     refresh();
-    // Overlay har 5 second par naya question wrong book mein daalta hai
-    // (OverlayInbox, layout mein mounted). Page khula ho to use bhi dikhna
-    // chahiye bina reload ke — /new-words theek isi wajah se aisa karta hai.
+    // Sync se naya question wrong book mein aaye to khuli page par bhi dikhna
+    // chahiye bina reload ke.
     const id = setInterval(refresh, POLL_MS);
     return () => clearInterval(id);
   }, [refresh]);

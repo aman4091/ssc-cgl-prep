@@ -27,9 +27,7 @@ import CurrentAffairsRush from "@/components/CurrentAffairsRush";
 import FocusEnforcer from "@/components/FocusEnforcer";
 import SyncManager from "@/components/SyncManager";
 import Toast from "@/components/Toast";
-import OverlayInbox from "@/components/OverlayInbox";
 import InkHeal from "@/components/InkHeal";
-import VocabFeeder from "@/components/VocabFeeder";
 import StoreGate from "@/components/StoreGate";
 import SWRegister from "@/components/SWRegister";
 import PathMemo from "@/components/PathMemo";
@@ -134,9 +132,7 @@ export default function RootLayout({ children }) {
           <SyncManager />
           <Toast />
           <SWRegister />
-          <OverlayInbox />
           <InkHeal />
-          <VocabFeeder />
           {/* Beech mein chhoda hua quiz — floating "jahan chhoda tha" chip. */}
           {/* 🚨 Har page par — motivation gayi to ek tap, videos shuru. */}
           <PanicButton />
